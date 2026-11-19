@@ -22,7 +22,6 @@ exports.main = async (event, context) => {
 
   const category = String(event.category || '其他').trim().slice(0, 20) || '其他';
   const content = String(event.content || '').trim();
-  const contact = String(event.contact || '').trim().slice(0, 100);
   if (content.length < MIN_CONTENT_LENGTH) {
     return { ok: false, error: '建议内容至少需要 5 个字' };
   }
@@ -55,7 +54,6 @@ exports.main = async (event, context) => {
         displayName: (profile && profile.displayName) || event.displayName || '',
         category,
         content,
-        contact,
         appVersion: String(event.appVersion || ''),
         status: 'pending',
         createdAt: toChinaIso(now),

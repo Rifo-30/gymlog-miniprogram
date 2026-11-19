@@ -9,7 +9,6 @@ Page({
     category: '功能建议',
     content: '',
     contentLength: 0,
-    contact: '',
     submitting: false
   },
 
@@ -33,10 +32,6 @@ Page({
     });
   },
 
-  onContactInput(e) {
-    this.setData({ contact: e.detail.value });
-  },
-
   submitFeedback() {
     if (this.data.submitting) return;
     const content = String(this.data.content || '').trim();
@@ -54,7 +49,6 @@ Page({
     cloud.callFunction('submit-feedback', {
       category: this.data.category,
       content,
-      contact: String(this.data.contact || '').trim(),
       nickName: profile.nickName || '',
       displayName: profile.displayName || '',
       appVersion: '1.0.0'
